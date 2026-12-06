@@ -35,6 +35,8 @@ latexmk
 
 Hasilnya `build/main.pdf`.
 
+Di VS Code, tombol build dan tampilan PDF dari LaTeX Workshop bisa langsung dipakai. Ekstensi itu menjalankan latexmk dari `src/`, jadi konfigurasinya ada di `src/.latexmkrc`. Baris `% !TEX root = ../main.tex` di awal setiap berkas bagian menunjuk ke berkas root.
+
 ## Format dari templat DOCX
 
 - A4 satu sisi; margin atas 3 cm, bawah 3 cm, kiri 4 cm, kanan 3 cm.
