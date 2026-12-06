@@ -1,5 +1,8 @@
 # ipb-kolokium-latex
 
+> [!WARNING]
+> **Templat tidak resmi.** Templat ini dibuat secara mandiri. Templat ini bukan templat resmi IPB University atau Program Studi Sarjana Ilmu Komputer IPB, dan tidak disahkan oleh keduanya. Templat resmi tetap berkas DOCX dari program studi. Bila ada perbedaan, ikuti templat DOCX dan pedoman IPB yang terbaru.
+
 Templat LaTeX Makalah Kolokium Program Studi Sarjana Ilmu Komputer IPB. Templat ini dikonversi dari `Template Makalah Kolokium SKOM_vDes2024.docx`. Isinya masih teks panduan dan *lorem ipsum* dari templat DOCX, bukan isi makalah.
 
 Font, sitasi, dan daftar pustaka memakai gaya yang sama dengan templat skripsi [ipb-thesis-latex](https://github.com/raihanpka/ipb-thesis-latex).
