@@ -13,14 +13,21 @@
 \noindent Disetujui oleh:\par
 
 \vspace{1.46cm}
-\noindent
-\ifAdaPembimbingDua
-  \makebox[7.14cm][l]{\PembimbingSatu}\PembimbingDua
-\else
-  \PembimbingSatu
-\fi\par
+% Setiap nama pembimbing punya kolom sendiri. Nama yang panjang pindah ke
+% baris berikutnya di kolomnya, bukan menimpa nama lain. Tinggi baris
+% tambahan dikurangkan dari jarak ke logo, jadi posisi logo tetap.
+\newsavebox{\sampulpembimbing}
+\sbox{\sampulpembimbing}{%
+  \ifAdaPembimbingDua
+    \parbox[t]{6.9cm}{\raggedright\PembimbingSatu\strut}%
+    \hspace{0.24cm}%
+    \parbox[t]{\dimexpr\textwidth-7.14cm\relax}{\raggedright\PembimbingDua\strut}%
+  \else
+    \parbox[t]{\textwidth}{\raggedright\PembimbingSatu\strut}%
+  \fi}
+\noindent\usebox{\sampulpembimbing}\par
 
-\vspace{2.43cm}
+\vspace{\dimexpr 2.38cm-\dp\sampulpembimbing+\dp\strutbox\relax}
 {\centering
   \includegraphics[width=3cm]{src/resources/ipb-logo.png}\par
   \vspace{0.39cm}
@@ -33,8 +40,16 @@
 \noindent\rule{\textwidth}{0.75pt}\par
 
 \vspace{0.63cm}
-% Jarak antarbaris tabel: satu baris + 0,24 cm, seperti tabel DOCX.
-\newcommand{\sampulbaris}{\\[0.24cm]}
+% Jarak antarbaris tabel: satu baris + 0,19 cm, seperti tabel DOCX.
+% \noalign menambah jarak juga setelah sel yang lebih dari satu baris.
+\newcommand{\sampulbaris}{\\\noalign{\vskip 0.19cm}}
+% Daftar bernomor 1. dan 2. Nama yang panjang pindah ke baris berikutnya
+% dan tidak melewati margin kanan.
+\newcommand{\sampuldaftar}[2]{%
+  \begin{tabular}[t]{@{}l@{\hspace{0.5em}}>{\raggedright\arraybackslash}p{\dimexpr\linewidth-1.25em\relax}@{}}
+    1. & #1 \\
+    2. & #2
+  \end{tabular}}
 {%
 \renewcommand{\arraystretch}{1}%
 \noindent\hspace{0.2cm}%
@@ -45,21 +60,14 @@
   Judul Penelitian & : & \raggedright\JudulPenelitian\arraybackslash \sampulbaris
   Pembimbing       & : &
     \ifAdaPembimbingDua
-      \begin{tabular}[t]{@{}l@{\hspace{0.5em}}l@{}}
-        1. & \PembimbingSatu \\
-        2. & \PembimbingDua
-      \end{tabular}%
+      \sampuldaftar{\PembimbingSatu}{\PembimbingDua}%
     \else
-      \PembimbingSatu
+      \raggedright\PembimbingSatu\arraybackslash
     \fi \sampulbaris
   Hari / Tanggal   & : & \HariTanggal \sampulbaris
   Waktu            & : & \Waktu \sampulbaris
   Tempat           & : & \Tempat \sampulbaris
-  Pembahas         & : &
-    \begin{tabular}[t]{@{}l@{\hspace{0.5em}}l@{}}
-      1. & \PembahasSatu \\
-      2. & \PembahasDua
-    \end{tabular} \\
+  Pembahas         & : & \sampuldaftar{\PembahasSatu}{\PembahasDua} \\
 \end{tabular}%
 }
 
