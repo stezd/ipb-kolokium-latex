@@ -1,0 +1,45 @@
+% =============================================================================
+% information.tex
+%
+% Satu sumber data untuk sampul, judul, penulis, dan abstrak makalah.
+% Nilai bawaan adalah teks placeholder dari templat DOCX. Ganti sebelum
+% makalah diserahkan.
+% =============================================================================
+
+% --- Penyaji ---
+\newcommand{\NamaPenyaji}{Nama Lengkap Penyaji}
+\newcommand{\NIMPenyaji}{NIM Penyaji}
+\newcommand{\ProgramStudi}{Sarjana Ilmu Komputer}
+
+% --- Judul penelitian ---
+% Tulis dalam Title Case, maksimum 13 kata di luar kata sambung (cek PPKI IPB).
+% Judul pada halaman makalah dicetak otomatis dalam huruf kapital.
+% Istilah asing ditulis dengan \textit{...}.
+\newcommand{\JudulPenelitian}{%
+  Judul Penelitian, \textit{Title Case}, Tidak Lebih dari 13 Kata di Luar Kata Sambung, Cek PPKI IPB%
+}
+
+% --- Pembimbing ---
+% Nama dengan gelar dipakai pada sampul. Nama tanpa gelar dipakai pada
+% baris penulis dan abstrak.
+\newcommand{\PembimbingSatu}{Nama + gelar Pembimbing 1}
+\newcommand{\PembimbingSatuTanpaGelar}{Pembimbing 1}
+\newcommand{\PembimbingDua}{Nama + gelar Pembimbing 2}
+\newcommand{\PembimbingDuaTanpaGelar}{Pembimbing 2}
+% Ganti \AdaPembimbingDuatrue dengan \AdaPembimbingDuafalse bila hanya ada
+% satu pembimbing.
+\newif\ifAdaPembimbingDua
+\AdaPembimbingDuatrue
+
+% --- Pelaksanaan kolokium ---
+\newcommand{\HariTanggal}{Hari / Tanggal Bulan Tahun}
+\newcommand{\Waktu}{09.00 s/d 09.30 WIB (waktu 30 menit)}
+\newcommand{\Tempat}{RKU 2.01/Online}
+
+% --- Pembahas (hanya 2 pembahas) ---
+\newcommand{\PembahasSatu}{Nama Lengkap: NIM}
+\newcommand{\PembahasDua}{Nama Lengkap: NIM}
+
+% --- Abstrak ---
+% Kata kunci maksimal 6 frasa, lihat contoh di PPKI IPB.
+\newcommand{\KataKunci}{maksimal 6 frasa, lihat contoh di PPKI IPB.}

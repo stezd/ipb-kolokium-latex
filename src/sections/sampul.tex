@@ -1,0 +1,67 @@
+% =============================================================================
+% Sampul: persetujuan pembimbing, logo IPB, identitas kolokium.
+% Isi semua data di config/information.tex, bukan di berkas ini.
+%
+% Jarak vertikal disamakan dengan PDF dari templat DOCX (diukur dari tepi
+% atas kertas): "Disetujui oleh" 2,25 cm; nama pembimbing 4,20 cm; logo
+% 6,75 cm; KOLOKIUM 10,63 cm; garis 12,77 cm; Nama 13,78 cm. Di DOCX, blok
+% persetujuan ada di header halaman pertama, di atas margin atas 3 cm.
+% =============================================================================
+
+\thispagestyle{empty}
+\vspace*{-1.66cm}
+\noindent Disetujui oleh:\par
+
+\vspace{1.46cm}
+\noindent
+\ifAdaPembimbingDua
+  \makebox[7.14cm][l]{\PembimbingSatu}\PembimbingDua
+\else
+  \PembimbingSatu
+\fi\par
+
+\vspace{2.43cm}
+{\centering
+  \includegraphics[width=3cm]{src/resources/ipb-logo.png}\par
+  \vspace{0.39cm}
+  \textbf{KOLOKIUM\\
+  PROGRAM STUDI SARJANA ILMU KOMPUTER\\
+  SEKOLAH SAINS DATA, MATEMATIKA, DAN INFORMATIKA\\
+  INSTITUT PERTANIAN BOGOR}\par}
+
+\vspace{0.2cm}
+\noindent\rule{\textwidth}{0.75pt}\par
+
+\vspace{0.63cm}
+% Jarak antarbaris tabel: satu baris + 0,24 cm, seperti tabel DOCX.
+\newcommand{\sampulbaris}{\\[0.24cm]}
+{%
+\renewcommand{\arraystretch}{1}%
+\noindent\hspace{0.2cm}%
+\begin{tabular}{@{}p{5cm}@{}p{0.4cm}@{}p{\dimexpr\textwidth-5.8cm\relax}@{}}
+  Nama             & : & \NamaPenyaji \sampulbaris
+  NIM              & : & \NIMPenyaji \sampulbaris
+  Program Studi    & : & \ProgramStudi \sampulbaris
+  Judul Penelitian & : & \raggedright\JudulPenelitian\arraybackslash \sampulbaris
+  Pembimbing       & : &
+    \ifAdaPembimbingDua
+      \begin{tabular}[t]{@{}l@{\hspace{0.5em}}l@{}}
+        1. & \PembimbingSatu \\
+        2. & \PembimbingDua
+      \end{tabular}%
+    \else
+      \PembimbingSatu
+    \fi \sampulbaris
+  Hari / Tanggal   & : & \HariTanggal \sampulbaris
+  Waktu            & : & \Waktu \sampulbaris
+  Tempat           & : & \Tempat \sampulbaris
+  Pembahas         & : &
+    \begin{tabular}[t]{@{}l@{\hspace{0.5em}}l@{}}
+      1. & \PembahasSatu \\
+      2. & \PembahasDua
+    \end{tabular} \\
+\end{tabular}%
+}
+
+\vspace{1cm}
+\noindent\rule{\textwidth}{0.75pt}
